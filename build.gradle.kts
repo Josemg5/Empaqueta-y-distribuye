@@ -1,9 +1,9 @@
 plugins {
     java
     application
-    id("org.javamodularity.moduleplugin") version "1.8.15"
     id("org.openjfx.javafxplugin") version "0.1.0"
     id("org.beryx.jlink") version "2.25.0"
+    id("io.github.goooler.shadow") version "8.1.8"
 }
 
 group = "org.example"
@@ -18,7 +18,7 @@ val junitVersion = "5.12.1"
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
@@ -59,3 +59,11 @@ jlink {
         name = "app"
     }
 }
+
+tasks.shadowJar {
+    manifest {
+        attributes(mapOf("Main-Class" to "org.example.jose_pr51.Launcher"))
+    }
+    mergeServiceFiles()
+}
+
